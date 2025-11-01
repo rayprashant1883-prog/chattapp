@@ -1,0 +1,60 @@
+<ChatRoot>:
+    orientation: "vertical"
+    padding: 5
+    spacing: 5
+
+    BoxLayout:
+        size_hint_y: None
+        height: 100
+        padding: 10
+        spacing: 10
+
+        TextInput:
+            id: username
+            hint_text: "Username"
+            size_hint_x: 0.45
+            multiline: False
+
+        TextInput:
+            id: password
+            hint_text: "Password"
+            password: True
+            size_hint_x: 0.45
+            multiline: False
+
+        Button:
+            text: "Login"
+            size_hint_x: 0.1
+            on_press: root.login()
+
+    ScrollView:
+        size_hint_y: 0.75
+        GridLayout:
+            id: chat_box
+            cols: 1
+            size_hint_y: None
+            height: self.minimum_height
+            spacing: 5
+
+            Label:
+                text: root.chat_text
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width, None
+                valign: "top"
+                halign: "left"
+
+    BoxLayout:
+        size_hint_y: None
+        height: 50
+        spacing: 5
+
+        TextInput:
+            id: message
+            hint_text: "Type a message..."
+            multiline: False
+
+        Button:
+            text: "Send"
+            size_hint_x: 0.2
+            on_press: root.send_message()
